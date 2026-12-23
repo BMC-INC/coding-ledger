@@ -1,0 +1,3 @@
+import { createResendHandler } from "./_license/handlers.mjs";
+
+export const POST = createResendHandler();

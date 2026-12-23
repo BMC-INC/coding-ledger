@@ -37,12 +37,17 @@ Buy Pro:
 - [$49 per year](https://buy.stripe.com/4gMeVd3PA3Oc3Ut0eQ6c000)
 - [$99 early lifetime](https://buy.stripe.com/7sY7sLeue70o9eNe5G6c001)
 
-Your license key is emailed after purchase. Then:
+The yearly plan renews until you cancel. Your license key is emailed after purchase,
+and a new one after each yearly renewal. Then:
 
 ```bash
 coding-ledger license install <file-or-string>
 coding-ledger license status
 ```
+
+Lost your key? [Have it emailed again](https://coding-ledger.vercel.app/license).
+See also the [refund policy](https://coding-ledger.vercel.app/refunds) and
+[terms of sale](https://coding-ledger.vercel.app/terms).
 
 The license is an Ed25519-signed blob verified against a key embedded in the
 script. Gating is honor-based and rendering-only.

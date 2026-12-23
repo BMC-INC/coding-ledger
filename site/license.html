@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get your license key again | Coding Ledger</title>
+<meta name="description" content="Have your Coding Ledger Pro license key emailed to you again.">
+<link rel="canonical" href="https://coding-ledger.vercel.app/license">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header><a href="/">Coding Ledger by ExecLayer Inc.</a></header>
+<main>
+<h1>Get your key again</h1>
+<p>Enter the email address you used at checkout. If it has an active Pro license,
+we will email the key to that address.</p>
+<form id="form">
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+  <button type="submit">Email my key</button>
+</form>
+<p id="result" role="status" aria-live="polite"></p>
+<h2>If nothing arrives</h2>
+<ul>
+  <li>Check your spam folder, and try any other address you may have used.</li>
+  <li>We send one email per address each day.</li>
+  <li>A refunded or expired purchase has no key to send.</li>
+</ul>
+<p>Still stuck? Write to <a href="mailto:support@execlayer.io">support@execlayer.io</a> and include your Stripe receipt.</p>
+<h2>Install it</h2>
+<p>Save the attached file, then run:</p>
+<p><code>coding-ledger license install path/to/coding-ledger-license.txt</code></p>
+<noscript><p>This form needs JavaScript. Write to <a href="mailto:support@execlayer.io">support@execlayer.io</a> instead and we will send your key.</p></noscript>
+</main>
+<footer>
+  <a href="/">Coding Ledger</a>
+  <a href="/license">Lost your key?</a>
+  <a href="/refunds">Refunds</a>
+  <a href="/terms">Terms</a>
+  <a href="/privacy">Privacy</a>
+</footer>
+<script>
+const form = document.getElementById("form");
+const result = document.getElementById("result");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = form.querySelector("button");
+  button.disabled = true;
+  result.textContent = "Checking...";
+  try {
+    const response = await fetch("/api/resend-license", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: form.email.value }),
+    });
+    if (response.ok) {
+      result.textContent = "If that address has an active license, the key is on its way.";
+    } else if (response.status === 400) {
+      result.textContent = "Please enter a valid email address.";
+    } else {
+      throw new Error();
+    }
+  } catch {
+    result.textContent = "That did not work. Please try again, or write to support@execlayer.io.";
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
